@@ -1,2 +1,32 @@
 [browser]
 gatherUsageStats = false
+
+[server]
+enableStaticServing = true
+
+# 원본 대시보드의 Webflow 풍 테마(wf.css): 흰 캔버스, #080808 잉크, Paperlogy
+[theme]
+base = "light"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f6f6f6"
+textColor = "#080808"
+primaryColor = "#7a3dff"
+borderColor = "#d8d8d8"
+font = "Paperlogy, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"
+headingFont = "Paperlogy, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"
+baseRadius = "8px"
+
+[[theme.fontFaces]]
+family = "Paperlogy"
+url = "app/static/fonts/Paperlogy-400.woff"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Paperlogy"
+url = "app/static/fonts/Paperlogy-500.woff"
+weight = 500
+
+[[theme.fontFaces]]
+family = "Paperlogy"
+url = "app/static/fonts/Paperlogy-600.woff"
+weight = "550 600"
