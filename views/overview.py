@@ -33,11 +33,11 @@ def card(bg: str, k: str, v: str, n: str, fg: str = "#fff") -> str:
 
 
 wf('<div class="cards">'
-   + card(PURPLE, "플레이어", f"{n_players:,}", "한 줄 = 한 플레이어")
-   + card(BLUE, "높은 참여 비율", f"{share.get('High', 0):.1f}%",
+   + card(PURPLE, "플레이어", countup(n_players, key="ov-players"), "한 줄 = 한 플레이어")
+   + card(BLUE, "높은 참여 비율", countup(share.get('High', 0), 1, suffix="%", key="ov-high"),
           f"낮음 {share.get('Low', 0):.1f}% · 보통 {share.get('Medium', 0):.1f}%")
-   + card(ORANGE, "주간 플레이 시간 ↔ 참여도", f"ρ {mat.loc['WeeklyMinutes', 'Engagement']:.2f}", "세션 수 × 평균 세션 길이(분)")
-   + card(GREEN, "주간 플레이 시간만으로 분류 정확도", f"{fit['accuracy'] * 100:.1f}%",
+   + card(ORANGE, "주간 플레이 시간 ↔ 참여도", countup(mat.loc['WeeklyMinutes', 'Engagement'], 2, prefix="ρ ", key="ov-rho"), "세션 수 × 평균 세션 길이(분)")
+   + card(GREEN, "주간 플레이 시간만으로 분류 정확도", countup(fit['accuracy'] * 100, 1, suffix="%", key="ov-acc"),
           f"{fit['low_cut_min']:,}분 미만 낮음, {fit['high_cut_min']:,}분 이상 높음 · "
           f"전부 '보통'으로 찍으면 {fit['baseline_accuracy'] * 100:.1f}%", fg=INK)
    + "</div>")

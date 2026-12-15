@@ -109,7 +109,9 @@ with st.sidebar:
                          format_func=name, key=f"feats-{target}")
         standardize = st.toggle("계수를 표준화해서 보기", value=False,
                                 help="단위가 다른 변수끼리 비교할 때 켠다. 특성이 1 표준편차 늘 때 목표값이 얼마나 바뀌는지 보여 준다.")
-        st.caption("'주간 플레이 시간'(세션 수 × 세션 길이)을 넣으면 참여도 예측이 크게 좋아진다. 직접 켜 보자.")
+        st.caption("'주간 플레이 시간'(세션 수 × 세션 길이)만 넣어도 R²가 0.59쯤 나오는데, 다 넣어도 0.6 근처에서 멈춘다. "
+                   "참여도가 주간 플레이 시간에 직선이 아니라 계단처럼 달라지기 때문이다. "
+                   "상관관계 대시보드에서는 기준값 두 개만으로 88.5%를 맞혔다.")
     else:
         default = ["SessionsPerWeek", "AvgSessionDurationMinutes", "PlayerLevel", "AchievementsUnlocked"]
         feats = st.pills("군집에 쓸 값", FEATURES, selection_mode="multi", default=default, format_func=name, key="cfeats")
@@ -129,8 +131,9 @@ feats = tuple(feats)
 if mode == "회귀":
     r = fit_regression(num, target, feats, standardize)
     unit = UNIT.get(target, "")
-    wf('<div class="mcards">' + mcard("R² (설명력)", f"{r['r2']:.3f}") + mcard("RMSE (평균 오차)", f"{r['rmse']:.2f}{unit}")
-       + mcard("사용한 특성", f"{len(feats)}개") + "</div>")
+    wf('<div class="mcards">' + mcard("R² (설명력)", countup(r["r2"], 3, key="reg-r2"))
+       + mcard("RMSE (평균 오차)", countup(r["rmse"], 2, suffix=unit, key="reg-rmse"))
+       + mcard("사용한 특성", countup(len(feats), suffix="개", key="reg-n")) + "</div>")
 
     terms = "".join(
         f' <span class="{"pos" if c >= 0 else "neg"}">{"+" if c >= 0 else "−"} {num_fmt(c)}</span>×{name(f)}'
@@ -182,8 +185,8 @@ else:
     labels = cluster(num, feats, normalize, k)
     cur = float(sil.loc[sil["k"] == k, "silhouette"].iloc[0])
     best = int(sil.loc[sil["silhouette"].idxmax(), "k"])
-    wf('<div class="mcards">' + mcard("군집 수 k", str(k)) + mcard("실루엣 점수", f"{cur:.3f}")
-       + mcard("실루엣 최고 k", str(best)) + "</div>")
+    wf('<div class="mcards">' + mcard("군집 수 k", countup(k, key="clu-k")) + mcard("실루엣 점수", countup(cur, 3, key="clu-sil"))
+       + mcard("실루엣 최고 k", countup(best, key="clu-best")) + "</div>")
 
     left, right = st.columns(2, gap="large")
     with left:
