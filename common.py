@@ -167,8 +167,25 @@ CSS = """
 #vg-tooltip-element{font-family:Paperlogy,sans-serif !important;background:#fff !important;border:1px solid #d8d8d8 !important;border-radius:4px !important;
   box-shadow:0 13px 13px rgba(0,0,0,.08),0 3px 7px rgba(0,0,0,.09) !important;font-size:14px !important;padding:8px 12px !important;color:#080808 !important}
 #vg-tooltip-element td.key{color:#898989 !important}
+/* TargetCursor (static/effects.js) */
+.target-cursor{position:fixed;inset:0;z-index:999990;pointer-events:none;overflow:visible}
+.target-cursor__corner{position:absolute;top:0;left:0;box-sizing:border-box;border-style:solid;border-color:#fff;transform-origin:0 0;will-change:transform}
+.target-cursor__dot{position:absolute;top:0;left:0;border-radius:50%;background:#fff;will-change:transform}
+.target-cursor__label{position:absolute;top:0;left:0;color:#fff;font-family:Paperlogy,sans-serif;font-size:12px;font-weight:500;line-height:1;white-space:nowrap;opacity:0;will-change:transform,opacity}
+html.tc-on [data-testid="stMain"], html.tc-on [data-testid="stMain"] *{cursor:none !important}
+@media (hover:none),(pointer:coarse){.target-cursor{display:none}}
 </style>
 """
+
+
+def countup(value: float, decimals: int = 0, prefix: str = "", suffix: str = "", key: str = "", group: bool = True) -> str:
+    """React Bits CountUp: 숫자가 이전 값(처음엔 0)에서 value까지 올라간다. JS가 없으면 최종 값이 그대로 보인다.
+
+    앞뒤 글자는 span 밖에 두고 숫자만 움직인다(HTML 정리 과정에서 속성 값의 앞뒤 공백이 잘리므로).
+    """
+    number = f"{value:,.{decimals}f}" if group else f"{value:.{decimals}f}"
+    return (f'{escape(prefix)}<span data-countup="{value}" data-decimals="{decimals}" '
+            f'data-countup-key="{escape(key)}" data-group="{int(group)}">{number}</span>{escape(suffix)}')
 
 
 def wf(html: str) -> None:
